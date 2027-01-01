@@ -28,7 +28,9 @@ The single source of truth for the homeplane device contract
   `AdvanceMotion`, `AdvanceEvent`).
 
 `go run ./contract/gen > kinds.json` emits the language-neutral artifact
-consumed by function-home-compose. CI fails when `kinds.json` is stale.
+the non-Go consumers vendor: function-home-compose and
+function-home-install (field mapping, metric monitors) and
+homeplane-matter (codec drift test). CI fails when `kinds.json` is stale.
 Depends on the standard library only.
 
 ### `dra`
