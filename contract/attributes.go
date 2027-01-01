@@ -15,7 +15,7 @@ limitations under the License.
 */
 
 // Package contract is the single source of truth for the homeplane device
-// contract (see DEVICE-CONTRACT.md): the shared DRA slice attribute names,
+// contract (see design/device-contract.md): the shared DRA slice attribute names,
 // the device kinds, and each kind's flat claim-data payload. Providers,
 // the allocator, and function-home-compose (via the generated kinds.json)
 // all consume these definitions instead of their own string literals.

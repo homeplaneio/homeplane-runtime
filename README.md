@@ -15,7 +15,7 @@ go get github.com/homeplaneio/homeplane-runtime
 ### `contract`
 
 The single source of truth for the homeplane device contract
-(see DEVICE-CONTRACT.md in the platform repo):
+(see [design/device-contract.md](design/device-contract.md)):
 
 - the shared DRA slice attribute names (`homeplane.io/kind`, `id`,
   `address`, `model`, …),
