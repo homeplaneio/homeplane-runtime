@@ -1,0 +1,289 @@
+{
+  "kinds": {
+    "archive": {
+      "status": [
+        "healthy",
+        "documentsCount",
+        "documentsSizeMB",
+        "trashDocumentsCount",
+        "trashSizeMB",
+        "lastDocumentAt",
+        "lastDocumentAgeHours",
+        "organizationName"
+      ]
+    },
+    "battery": {
+      "status": [
+        "mode",
+        "soc",
+        "state",
+        "batteryPower",
+        "gridPower",
+        "solarPower",
+        "capacity",
+        "ratedCapacity",
+        "temperature",
+        "energyImported",
+        "energyExported"
+      ],
+      "desired": [
+        "mode"
+      ]
+    },
+    "button": {
+      "status": [
+        "lastEventChannel",
+        "lastEventType",
+        "lastEventSeq",
+        "lastEventAt",
+        "supportedEvents"
+      ]
+    },
+    "camera": {
+      "status": [
+        "pressed",
+        "lastPressSeq",
+        "lastPressAt",
+        "streamSource",
+        "battery"
+      ]
+    },
+    "coffeemaker": {
+      "status": [
+        "connected",
+        "operationState",
+        "doorState",
+        "power",
+        "remainingSeconds",
+        "programProgress",
+        "activeProgram"
+      ],
+      "desired": [
+        "power"
+      ]
+    },
+    "collection": {
+      "status": [
+        "tagName",
+        "tagColor",
+        "documentsCount",
+        "backlog"
+      ]
+    },
+    "contact": {
+      "status": [
+        "open"
+      ]
+    },
+    "cover": {
+      "status": [
+        "position",
+        "state"
+      ],
+      "desired": [
+        "position"
+      ]
+    },
+    "dishwasher": {
+      "status": [
+        "connected",
+        "operationState",
+        "doorState",
+        "power",
+        "remainingSeconds",
+        "programProgress",
+        "activeProgram"
+      ],
+      "desired": [
+        "power"
+      ]
+    },
+    "dryer": {
+      "status": [
+        "connected",
+        "operationState",
+        "doorState",
+        "power",
+        "remainingSeconds",
+        "programProgress",
+        "activeProgram"
+      ],
+      "desired": [
+        "power"
+      ]
+    },
+    "evcharger": {
+      "status": [
+        "state",
+        "vehicleConnected",
+        "chargePower",
+        "sessionEnergy",
+        "energyTotal",
+        "maxCurrentA"
+      ],
+      "desired": [
+        "maxCurrentA"
+      ]
+    },
+    "gasmeter": {
+      "status": [
+        "power",
+        "energyTodayKWh",
+        "energyHeatingTodayKWh",
+        "energyHotWaterTodayKWh",
+        "flameOn",
+        "burnerRuntimeMinutes"
+      ]
+    },
+    "light": {
+      "status": [
+        "power",
+        "brightness",
+        "color",
+        "colorTemperature"
+      ],
+      "desired": [
+        "power",
+        "brightness",
+        "color",
+        "colorTemperature"
+      ]
+    },
+    "motionsensor": {
+      "status": [
+        "motion",
+        "lastMotionSeq",
+        "lastMotionAt",
+        "battery"
+      ]
+    },
+    "panel": {
+      "status": [
+        "name",
+        "lastNotifiedSeq",
+        "lastButton",
+        "lastButtonTag",
+        "lastButtonSeq",
+        "lastButtonAt"
+      ],
+      "desired": [
+        "notification"
+      ]
+    },
+    "sensor": {
+      "status": [
+        "temperature",
+        "humidity",
+        "power",
+        "energy"
+      ]
+    },
+    "smartmeter": {
+      "status": [
+        "power",
+        "powerA",
+        "powerB",
+        "powerC"
+      ]
+    },
+    "solar": {
+      "status": [
+        "power",
+        "energyDaily",
+        "energyTotal",
+        "temperature",
+        "gridVoltage",
+        "gridFrequency",
+        "producing"
+      ]
+    },
+    "switch": {
+      "status": [
+        "power"
+      ],
+      "desired": [
+        "power",
+        "timerSeconds"
+      ]
+    },
+    "thermostat": {
+      "status": [
+        "currentTemperature",
+        "setpoint",
+        "mode",
+        "valveLevel",
+        "windowOpen"
+      ],
+      "desired": [
+        "setpoint",
+        "mode"
+      ]
+    },
+    "wallthermostat": {
+      "status": [
+        "currentTemperature",
+        "setpoint",
+        "mode"
+      ],
+      "desired": [
+        "setpoint",
+        "mode"
+      ]
+    },
+    "warmingdrawer": {
+      "status": [
+        "connected",
+        "operationState",
+        "doorState",
+        "power",
+        "remainingSeconds",
+        "programProgress",
+        "activeProgram"
+      ],
+      "desired": [
+        "power"
+      ]
+    },
+    "washingmachine": {
+      "status": [
+        "connected",
+        "operationState",
+        "doorState",
+        "power",
+        "remainingSeconds",
+        "programProgress",
+        "activeProgram"
+      ],
+      "desired": [
+        "power"
+      ]
+    },
+    "waterheater": {
+      "status": [
+        "currentTemperature",
+        "setpoint",
+        "setpointHigh",
+        "setpointLow",
+        "mode",
+        "charging"
+      ],
+      "desired": [
+        "mode",
+        "setpointHigh",
+        "setpointLow",
+        "charge"
+      ]
+    },
+    "weather": {
+      "status": [
+        "condition",
+        "temperature",
+        "humidity",
+        "pressure",
+        "windSpeed",
+        "windBearing",
+        "forecastDaily"
+      ]
+    }
+  }
+}

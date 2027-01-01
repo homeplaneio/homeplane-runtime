@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request: {}
+  workflow_dispatch: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Lint
+        uses: golangci/golangci-lint-action@v7
+        with:
+          version: v2.15.0
+
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Test
+        run: go test -covermode=count -coverprofile=coverage.txt ./...
+
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build
+        run: go build ./...
+      - name: Vet
+        run: go vet ./...
+
+  # kinds.json is the generated device-contract artifact vendored into
+  # function-home-compose. A contract struct change without a regenerated
+  # artifact must not land.
+  contract-artifact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Ensure kinds.json matches the contract structs
+        run: |
+          go run ./contract/gen > kinds.json
+          git diff --exit-code kinds.json
+
+  # The runtime is consumed by every provider: smoke-build the pilot
+  # provider against this commit so accidental API breaks surface before
+  # tagging. Non-blocking until the fleet's go.mods pin real versions.
+  provider-smoke:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: homeplane-runtime
+      - uses: actions/checkout@v4
+        with:
+          repository: homeplaneio/provider-openmeteo
+          path: provider-openmeteo
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: homeplane-runtime/go.mod
+          cache: true
+      - name: Build provider-openmeteo against this runtime
+        run: |
+          cat > go.work <<EOF
+          go 1.26.0
+
+          use (
+            ./homeplane-runtime
+            ./provider-openmeteo
+          )
+          EOF
+          go -C provider-openmeteo mod edit -require=github.com/homeplane-io/homeplane-runtime@v0.0.0-00010101000000-000000000000
+          echo "replace github.com/homeplane-io/homeplane-runtime v0.0.0-00010101000000-000000000000 => ./homeplane-runtime" >> go.work
+          go build ./provider-openmeteo/... && go test ./provider-openmeteo/internal/dra/...
